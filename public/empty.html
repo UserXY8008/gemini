@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini OpenAI 兼容代理</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background:
+        radial-gradient(circle at top left, rgba(59, 130, 246, 0.32), transparent 32rem),
+        radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.2), transparent 28rem),
+        #0f172a;
+    }
+
+    main {
+      width: min(100%, 880px);
+      padding: clamp(1.5rem, 4vw, 3rem);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 28px;
+      background: rgba(15, 23, 42, 0.78);
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(18px);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+
+    p {
+      margin: 0 0 1rem;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 1rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14);
+      color: #7dd3fc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      padding: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 18px;
+      background: rgba(30, 41, 59, 0.72);
+    }
+
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+      color: #f8fafc;
+    }
+
+    code {
+      display: inline-block;
+      padding: 0.15rem 0.35rem;
+      border-radius: 0.4rem;
+      background: rgba(2, 6, 23, 0.72);
+      color: #bae6fd;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.95em;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="eyebrow">OpenAI-compatible Gemini proxy</span>
+    <h1>Gemini API 的 OpenAI 兼容代理</h1>
+    <p>
+      这个项目将 Google Gemini API 封装成兼容 OpenAI API 的接口，方便在支持自定义 OpenAI Endpoint 的工具中使用 Gemini 模型。
+    </p>
+    <p>
+      API 默认不是给浏览器直接访问的；请在客户端工具中配置你的部署地址，并使用 Gemini API Key 作为授权凭据。
+    </p>
+
+    <section class="cards" aria-label="项目说明">
+      <article class="card">
+        <h2>主要接口</h2>
+        <p>支持 <code>/v1/chat/completions</code>、<code>/v1/embeddings</code> 和 <code>/v1/models</code>。</p>
+      </article>
+      <article class="card">
+        <h2>部署方式</h2>
+        <p>可部署到 Vercel、Netlify、Cloudflare Workers，也可通过 Node、Deno 或 Bun 在本地运行。</p>
+      </article>
+      <article class="card">
+        <h2>使用方式</h2>
+        <p>将 API Base 设置为你的部署地址，例如 <code>https://example.com/v1</code>。</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
